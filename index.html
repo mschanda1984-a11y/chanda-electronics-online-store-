@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chanda Electronics Store - Karachi</title>
+    <style>
+        body { font-family: Helvetica, Arial, sans-serif; margin: 0; padding: 0; background-color: #f0f2f5; color: #1c1e21; }
+        .navbar { background-color: #1877f2; color: white; padding: 14px 15px; text-align: center; position: sticky; top: 0; z-index: 999; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .navbar h1 { margin: 0; font-size: 22px; }
+        
+        .profile-header { background: white; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-bottom: 15px; }
+        .cover-photo { background: linear-gradient(135deg, #0d47a1, #1877f2); height: 100px; max-width: 800px; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; font-weight: bold; text-align: center; padding: 0 15px; }
+        .profile-info { max-width: 760px; margin: 0 auto; padding: 15px; text-align: center; }
+        .store-title h2 { margin: 0; font-size: 22px; color: #050505; }
+        .store-title p { margin: 4px 0 0; color: #65676b; font-size: 14px; }
+        
+        .feed-container { max-width: 600px; margin: 0 auto; padding: 0 10px 40px; }
+
+        /* Direct Open Post Box */
+        .create-post { background: white; border-radius: 8px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); margin-bottom: 20px; border: 2px solid #1877f2; }
+        .create-post h3 { margin: 0 0 10px; font-size: 17px; color: #1877f2; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        .create-post input, .create-post textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #dddfe2; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        .post-submit-btn { background: #1877f2; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; }
+
+        /* Product Post Card */
+        .post-card { background: white; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.2); margin-bottom: 16px; overflow: hidden; }
+        .post-header { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+        .post-author { display: flex; align-items: center; gap: 10px; }
+        .avatar { width: 40px; height: 40px; background: #1877f2; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; }
+        .author-details h4 { margin: 0; font-size: 15px; }
+        .author-details span { font-size: 12px; color: #65676b; }
+        .del-post-btn { background: #ffebe9; color: #d32f2f; border: 1px solid #ffcdd2; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; }
+
+        .post-body { padding: 0 16px 12px; }
+        .post-body h3 { margin: 5px 0; font-size: 18px; color: #050505; }
+        .post-body p { margin: 5px 0; font-size: 14px; color: #1c1e21; }
+        .price-tag { display: inline-block; background: #e8f5e9; color: #2e7d32; font-weight: bold; font-size: 17px; padding: 5px 12px; border-radius: 6px; margin-top: 8px; }
+        .post-image { width: 100%; max-height: 400px; object-fit: cover; display: block; background: #f0f2f5; }
+        .post-footer { padding: 10px 16px; border-top: 1px solid #ced0d4; }
+        .order-btn { width: 100%; background: #25D366; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; }
+
+        /* Modal */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); }
+        .modal-content { background: white; margin: 10% auto; padding: 20px; border-radius: 8px; width: 90%; max-width: 400px; position: relative; }
+        .close { position: absolute; right: 15px; top: 10px; font-size: 24px; cursor: pointer; color: #65676b; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px; border: 1px solid #dddfe2; border-radius: 6px; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <h1>Chanda Electronics Store</h1>
+</div>
+
+<div class="profile-header">
+    <div class="cover-photo">Chanda Electronics Store - Karachi Official Online Shop</div>
+    <div class="profile-info">
+        <div class="store-title">
+            <h2>Chanda Electronics Store</h2>
+            <p>📍 Karachi • 📞 0304-3985475 • 🚚 Cash on Delivery</p>
+        </div>
+    </div>
+</div>
+
+<div class="feed-container">
+    <!-- Direct Open Create Post Box -->
+    <div class="create-post">
+        <h3>➕ Nayi Product Post Lagayein</h3>
+        <input type="text" id="prodName" placeholder="Product ka Naam (maslan: 12V BLDC Fan Kit)">
+        <input type="number" id="prodPrice" placeholder="Rate / Qeemat (maslan: 1850)">
+        <textarea id="prodDesc" rows="2" placeholder="Item ki tafseel likhein..."></textarea>
+        <label style="font-size: 14px; color: #1877f2; font-weight: bold; display: block; margin-bottom: 5px;">Gallery se Tasveer Chunein:</label>
+        <input type="file" id="prodImage" accept="image/*">
+        <button class="post-submit-btn" onclick="addProduct()">Post Publish Karein</button>
+    </div>
+
+    <div id="feedList"></div>
+</div>
+
+<div id="orderModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeOrderModal()">&times;</span>
+        <h3 style="margin-top:0; color:#1877f2;">WhatsApp Par Order Karein</h3>
+        <p id="selectedProductText" style="font-weight:bold; color:#2e7d32;"></p>
+        <div class="form-group">
+            <label>Aapka Naam:</label>
+            <input type="text" id="custName" placeholder="Mukammal naam likhein">
+        </div>
+        <div class="form-group">
+            <label>Mobile Number:</label>
+            <input type="tel" id="custPhone" placeholder="0300-1234567">
+        </div>
+        <div class="form-group">
+            <label>Karachi ka Ilaqa:</label>
+            <select id="custArea" onchange="updateTotal()">
+                <option value="0">North Karachi / Nazimabad (Free Delivery)</option>
+                <option value="200">Gulshan / F.B Area / Jauhar (+Rs. 200)</option>
+                <option value="250">Saddar / Clifton / DHA / Korangi (+Rs. 250)</option>
+                <option value="200">Other Karachi Area (+Rs. 200)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Mukammal Pata (Address):</label>
+            <textarea id="custAddress" rows="2" placeholder="Ghar/Dukaan number, block, nazdeeki jagah"></textarea>
+        </div>
+        <p id="totalAmountText" style="font-weight:bold;"></p>
+        <button class="order-btn" onclick="sendWhatsAppOrder()">Order Confirm Karein</button>
+    </div>
+</div>
+
+<script>
+    const defaultPosts = [
+        {
+            id: 1,
+            name: "12V AC/DC Auto Changeover Card",
+            price: 1200,
+            desc: "High quality relay circuit board. Karachi mein Cash on Delivery dastiyab hai.",
+            image: "https://placeholder.com",
+            time: "Karachi Delivery Available"
+        }
+    ];
+
+    let posts = JSON.parse(localStorage.getItem("chandaFBPosts")) || defaultPosts;
+    let currentProduct = "";
+    let currentPrice = 0;
+
+    function renderFeed() {
+        const feed = document.getElementById("feedList");
+        feed.innerHTML = "";
+        posts.forEach((post) => {
+            const card = document.createElement("div");
+            card.className = "post-card";
+            card.innerHTML = `
+                <div class="post-header">
+                    <div class="post-author">
+                        <div class="avatar">C</div>
+                        <div class="author-details">
+                            <h4>Chanda Electronics Store</h4>
+                            <span>${post.time} • Karachi</span>
+                        </div>
+                    </div>
+                    <button class="del-post-btn" onclick="deletePost(${post.id})">Delete Post</button>
+                </div>
+                <div class="post-body">
+                    <h3>${post.name}</h3>
+                    <p>${post.desc}</p>
+                    <div class="price-tag">Rs. ${post.price}</div>
+                </div>
+                <img class="post-image" src="${post.image}" alt="${post.name}">
+                <div class="post-footer">
+                    <button class="order-btn" onclick="openOrderModal('${post.name}', ${post.price})">💬 WhatsApp Par Order Karein</button>
+                </div>
+            `;
+            feed.appendChild(card);
+        });
+    }
+
+    function addProduct() {
+        const name = document.getElementById("prodName").value;
+        const price = document.getElementById("prodPrice").value;
+        const desc = document.getElementById("prodDesc").value;
+        const imageInput = document.getElementById("prodImage");
+
+        if (!name || !price) {
+            alert("Item ka naam aur rate zaroor likhein.");
+            return;
+        }
+
+        if (imageInput.files && imageInput.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                savePost(name, price, desc, e.target.result);
+            };
+            reader.readAsDataURL(imageInput.files[0]);
+        } else {
+            savePost(name, price, desc, "https://placeholder.com" + encodeURIComponent(name));
+        }
+    }
+
+    function savePost(name, price, desc, imageData) {
+        const newPost = {
+            id: Date.now(),
+            name: name,
+            price: parseInt(price),
